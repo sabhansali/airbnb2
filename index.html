@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirBnB Clone - Property Listings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff5a5f, #ff385c);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .search-bar {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .search-btn {
+            background: #ff385c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            background: #e31c40;
+            transform: scale(1.05);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .listing-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .listing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .listing-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .listing-image::before {
+            content: '🏠';
+            font-size: 3em;
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .listing-content {
+            padding: 20px;
+        }
+        
+        .property-type {
+            color: #ff385c;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .listing-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            line-height: 1.4;
+        }
+        
+        .listing-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff385c;
+            margin-bottom: 10px;
+        }
+        
+        .host-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .amenity-tag {
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .reviews {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .stars {
+            color: #ffb400;
+        }
+        
+        .location {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 10px;
+        }
+        
+        .page-btn {
+            padding: 10px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background: #ff385c;
+            color: white;
+            border-color: #ff385c;
+        }
+        
+        @media (max-width: 768px) {
+            .listings-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🏠 AirBnB Clone</h1>
+        <p>Find your perfect stay</p>
+        
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Where are you going?" id="searchInput">
+            <button class="search-btn" onclick="searchListings()">Search</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="filters">
+            <div class="filter-group">
+                <select class="filter-select" id="cityFilter" onchange="filterListings()">
+                    <option value="">All Cities</option>
+                    <option value="New York">New York</option>
+                    <option value="Los Angeles">Los Angeles</option>
+                    <option value="Chicago">Chicago</option>
+                    <option value="Miami">Miami</option>
+                    <option value="San Francisco">San Francisco</option>
+                </select>
+                
+                <select class="filter-select" id="typeFilter" onchange="filterListings()">
+                    <option value="">All Types</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="House">House</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Studio">Studio</option>
+                    <option value="Condominium">Condominium</option>
+                </select>
+                
+                <select class="filter-select" id="priceFilter" onchange="filterListings()">
+                    <option value="">All Prices</option>
+                    <option value="0-100">$0 - $100</option>
+                    <option value="100-200">$100 - $200</option>
+                    <option value="200-300">$200 - $300</option>
+                    <option value="300+">$300+</option>
+                </select>
+                
+                <button class="search-btn" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        </div>
+
+        <div class="listings-grid" id="listingsGrid">
+            <div class="listing-card" data-property-id="NY001234" data-host-id="host_001" data-property-type="Apartment" data-price="125" data-host-fname="John" data-host-lname="Smith" data-accommodates="4" data-room-type="Entire home/apt" data-city="New York" data-country="United States" data-latitude="40.7589" data-longitude="-73.9851" data-cancellation-policy="flexible" data-pool-available="false" data-no-of-reviews="87" data-homemade-food-available="true">
+    <div class="listing-image">Apartment in New York</div>
+    <div class="listing-content">
+      <div class="property-type">Apartment</div>
+      <div class="listing-title">Entire home/apt in New York</div>
+      <div class="location">New York, United States</div>
+      <div class="host-info">Hosted by John Smith</div>
+      <div class="listing-details"><span>4 guests</span><span>flexible cancellation</span></div>
+      <div class="price">$125 <small>night</small></div>
+      <div class="reviews"><span class="stars">★★★★☆</span><span>87 reviews</span></div>
+      <div class="amenities"><span class="amenity-tag">Homemade Food</span><span class="amenity-tag">WiFi</span><span class="amenity-tag">Kitchen</span></div>
+    </div>
+  </div>
+
+  <!-- Listing 2 -->
+  <div class="listing-card" data-property-id="NY005678" data-host-id="host_002" data-property-type="Studio" data-price="89" data-host-fname="Sarah" data-host-lname="Johnson" data-accommodates="2" data-room-type="Entire home/apt" data-city="New York" data-country="United States" data-latitude="40.7505" data-longitude="-73.9934" data-cancellation-policy="moderate" data-pool-available="false" data-no-of-reviews="156" data-homemade-food-available="false">
+    <div class="listing-image">Studio in New York</div>
+    <div class="listing-content">
+      <div class="property-type">Studio</div>
+      <div class="listing-title">Entire home/apt in New York</div>
+      <div class="location">New York, United States</div>
+      <div class="host-info">Hosted by Sarah Johnson</div>
+      <div class="listing-details"><span>2 guests</span><span>moderate cancellation</span></div>
+      <div class="price">$89 <small>night</small></div>
+      <div class="reviews"><span class="stars">★★★★☆</span><span>156 reviews</span></div>
+      <div class="amenities"><span class="amenity-tag">WiFi</span><span class="amenity-tag">Kitchen</span></div>
+    </div>
+  </div>
+
+  <!-- Listing 3 -->
+  <div class="listing-card" data-property-id="LA009876" data-host-id="host_003" data-property-type="Villa" data-price="350" data-host-fname="Michael" data-host-lname="Brown" data-accommodates="8" data-room-type="Entire home/apt" data-city="Los Angeles" data-country="United States" data-latitude="34.0522" data-longitude="-118.2437" data-cancellation-policy="strict" data-pool-available="true" data-no-of-reviews="43" data-homemade-food-available="true">
+    <div class="listing-image">Villa in Los Angeles</div>
+    <div class="listing-content">
+      <div class="property-type">Villa</div>
+      <div class="listing-title">Entire home/apt in Los Angeles</div>
+      <div class="location">Los Angeles, United States</div>
+      <div class="host-info">Hosted by Michael Brown</div>
+      <div class="listing-details"><span>8 guests</span><span>strict cancellation</span></div>
+      <div class="price">$350 <small>night</small></div>
+      <div class="reviews"><span class="stars">★★★★☆</span><span>43 reviews</span></div>
+      <div class="amenities"><span class="amenity-tag">Pool</span><span class="amenity-tag">Homemade Food</span><span class="amenity-tag">WiFi</span><span class="amenity-tag">Kitchen</span></div>
+    </div>
+  </div>
+
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- Pagination will be populated by JavaScript -->
+        </div>
+    </div>
+
+    
